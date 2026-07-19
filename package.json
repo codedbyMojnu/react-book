@@ -1,0 +1,21 @@
+{
+  "name": "6.1-mock-server",
+  "version": "1.0.0",
+  "description": "The React Bangla book's code examples are maintained in this repository.",
+  "homepage": "https://github.com/codedbyMojnu/react-book#readme",
+  "bugs": {
+    "url": "https://github.com/codedbyMojnu/react-book/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codedbyMojnu/react-book.git"
+  },
+  "license": "ISC",
+  "author": "react-bangla",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "json-server --watch db.json --port 8000"
+  }
+}
