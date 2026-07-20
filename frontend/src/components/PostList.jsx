@@ -1,7 +1,7 @@
 import { useState } from "react";
 import EditPostEditor from "./EditPostEditor";
 
-export default function PostList({ posts, onEdit }) {
+export default function PostList({ posts, onEdit, onDelete }) {
   const [editingPostId, setEditingPostId] = useState(null);
 
   return (
@@ -32,7 +32,10 @@ export default function PostList({ posts, onEdit }) {
                     >
                       Edit
                     </button>
-                    <button className="px-3 py-1 bg-red-500 text-white rounded">
+                    <button
+                      onClick={() => onDelete(post.id)}
+                      className="px-3 py-1 bg-red-500 text-white rounded"
+                    >
                       Delete
                     </button>
                   </div>

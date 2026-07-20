@@ -8,7 +8,7 @@ export default function App() {
   const [posts, setPosts] = useState([]);
   const [error, setError] = useState("");
 
-  // Get All Post After Complete 1st Component Render
+  // Handle Get All Post: After Complete 1st Component Render
 
   useEffect(() => {
     async function fetchPosts() {
@@ -36,7 +36,7 @@ export default function App() {
     try {
       const response = await axios.post("http://localhost:8000/posts", newPost);
       if (response.status === 201) {
-        setPosts((previousPost) => [...previousPost, response.data]);
+        setPosts((previousPosts) => [...previousPosts, response.data]);
       }
     } catch (err) {
       setError(getFriendlyErrorMessage(err));
@@ -62,6 +62,21 @@ export default function App() {
     }
   }
 
+  // Handle Delete Post
+  async function handleDeletePost(postId) {
+    const userConfirmed = window.confirm("Sure, want to delete this!");
+    if (!userConfirmed) return;
+    try {
+      const response = await axios.delete(
+        `http://localhost:8000/posts/${postId}`,
+      );
+      if (response.status === 200) {
+        setPosts((prevPosts) => prevPosts.filter((post) => post.id !== postId));
+      }
+    } catch (err) {
+      setError(getFriendlyErrorMessage(err));
+    }
+  }
   return (
     <div className="max-w-2xl mx-auto p-5">
       <h1 className="text-2xl font-bold mb-5 text-center">
@@ -75,7 +90,11 @@ export default function App() {
         </div>
       )}
 
-      <PostList posts={posts} onEdit={handleEditPost} />
+      <PostList
+        posts={posts}
+        onEdit={handleEditPost}
+        onDelete={handleDeletePost}
+      />
     </div>
   );
 }
