@@ -1,5 +1,5 @@
-import axios from "axios";
 import { useEffect, useState } from "react";
+import { api } from "../api";
 
 export default function EditPostEditor({ postId, setEditingPostId, onEdit }) {
   const [post, setPost] = useState({
@@ -11,9 +11,7 @@ export default function EditPostEditor({ postId, setEditingPostId, onEdit }) {
   useEffect(() => {
     async function getSinglePost(postId) {
       try {
-        const response = await axios.get(
-          `http://localhost:8000/posts/${postId}`,
-        );
+        const response = await api.get(`/posts/${postId}`);
         if (response.status === 200) {
           setPost(response.data);
         }

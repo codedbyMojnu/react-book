@@ -2,7 +2,7 @@
   "posts": [
     {
       "id": "1",
-      "title": "প্রথম পোস্ট",
+      "title": "First Post",
       "body": "json-server দিয়ে তৈরি প্রথম পোস্ট।"
     },
     {

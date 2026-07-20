@@ -1,5 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { api } from "./api";
 import AddPostEditor from "./components/AddPostEditor";
 import PostList from "./components/PostList";
 import { getFriendlyErrorMessage } from "./utils";
@@ -34,7 +35,7 @@ export default function App() {
     };
 
     try {
-      const response = await axios.post("http://localhost:8000/posts", newPost);
+      const response = await api.post("/posts", newPost);
       if (response.status === 201) {
         setPosts((previousPosts) => [...previousPosts, response.data]);
       }
@@ -46,10 +47,7 @@ export default function App() {
   // Handle Edit Post
   async function handleEditPost(postId, updatedFields) {
     try {
-      const response = await axios.patch(
-        `http://localhost:8000/posts/${postId}`,
-        updatedFields,
-      );
+      const response = await api.patch(`/posts/${postId}`, updatedFields);
       if (response.status === 200) {
         setPosts((prevPosts) => {
           return prevPosts.map((post) =>
@@ -67,9 +65,7 @@ export default function App() {
     const userConfirmed = window.confirm("Sure, want to delete this!");
     if (!userConfirmed) return;
     try {
-      const response = await axios.delete(
-        `http://localhost:8000/posts/${postId}`,
-      );
+      const response = await api.delete(`/posts/${postId}`);
       if (response.status === 200) {
         setPosts((prevPosts) => prevPosts.filter((post) => post.id !== postId));
       }
