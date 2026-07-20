@@ -1,10 +1,14 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
+import AddPostEditor from "./components/AddPostEditor";
+import PostList from "./components/PostList";
 import { getFriendlyErrorMessage } from "./utils";
 
 export default function App() {
   const [posts, setPosts] = useState([]);
   const [error, setError] = useState("");
+
+  // Get All Post After Complete 1st Component Render
 
   useEffect(() => {
     async function fetchPosts() {
@@ -21,9 +25,49 @@ export default function App() {
     fetchPosts();
   }, []);
 
+  // Handle Add Post
+  async function handleAddPost(post) {
+    const newPost = {
+      id: post.id ?? Date.now().toString(),
+      title: post.title,
+      body: post.body,
+    };
+
+    try {
+      const response = await axios.post("http://localhost:8000/posts", newPost);
+      if (response.status === 201) {
+        setPosts((previousPost) => [...previousPost, response.data]);
+      }
+    } catch (err) {
+      setError(getFriendlyErrorMessage(err));
+    }
+  }
+
+  // Handle Edit Post
+  async function handleEditPost(postId, updatedFields) {
+    try {
+      const response = await axios.patch(
+        `http://localhost:8000/posts/${postId}`,
+        updatedFields,
+      );
+      if (response.status === 200) {
+        setPosts((prevPosts) => {
+          return prevPosts.map((post) =>
+            post.id === postId ? response.data : post,
+          );
+        });
+      }
+    } catch (err) {
+      setError(getFriendlyErrorMessage(err));
+    }
+  }
+
   return (
     <div className="max-w-2xl mx-auto p-5">
-      <h1 className="text-2xl font-bold mb-5">API Request with Axios</h1>
+      <h1 className="text-2xl font-bold mb-5 text-center">
+        API Request with Axios
+      </h1>
+      <AddPostEditor onAddPost={handleAddPost} />
 
       {error && (
         <div className="bg-red-100 text-red-600 p-3 rounded mb-4">
@@ -31,23 +75,7 @@ export default function App() {
         </div>
       )}
 
-      <div className="space-y-4">
-        {posts.map((post) => (
-          <div key={post.id} className="bg-white p-4 rounded-lg shadow border">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-full bg-gray-300"></div>
-
-              <div>
-                <h3 className="font-semibold">React Bangla</h3>
-                <p className="text-xs text-gray-500">Just now</p>
-              </div>
-            </div>
-
-            <h2 className="font-semibold mb-2">{post.title}</h2>
-            <p className="text-gray-600">{post.body}</p>
-          </div>
-        ))}
-      </div>
+      <PostList posts={posts} onEdit={handleEditPost} />
     </div>
   );
 }

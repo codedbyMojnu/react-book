@@ -7,9 +7,20 @@
     },
     {
       "id": "2",
-      "title": "দ্বিতীয় পোস্ট",
+      "title": "Second Post",
       "body": "Axios দিয়ে এই ডেটা fetch করা হবে।"
+    },
+    {
+      "title": "I love myself. ",
+      "body": "I love myself.",
+      "id": "m94Py46"
     }
   ],
-  "comments": [{ "id": "1", "postId": "1", "text": "সুন্দর পোস্ট!" }]
+  "comments": [
+    {
+      "id": "1",
+      "postId": "1",
+      "text": "সুন্দর পোস্ট!"
+    }
+  ]
 }
