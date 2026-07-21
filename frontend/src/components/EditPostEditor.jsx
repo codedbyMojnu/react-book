@@ -16,7 +16,7 @@ export default function EditPostEditor({ postId, setEditingPostId, onEdit }) {
           setPost(response.data);
         }
       } catch (err) {
-        console.log(err);
+        console.log("ERROR");
       }
     }
     if (postId !== null) {
